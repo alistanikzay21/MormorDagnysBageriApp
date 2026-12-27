@@ -1,0 +1,291 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MormorDagnysBageri.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignWidth="1200"
+        d:DesignHeight="850"
+        x:Class="MormorDagnysBageri.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Mormor Dagnys Bageri"
+        Width="1200"
+        Height="850"
+        MinWidth="900"
+        MinHeight="650">
+
+    <Grid RowDefinitions="Auto,*"
+          Background="#F5F5F5"
+          Margin="20">
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0"
+                    Orientation="Horizontal"
+                    Spacing="15"
+                    Margin="0,0,0,20">
+
+            <TextBlock Text="Mormor Dagnys Bageri"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"
+                       Foreground="#333333"/>
+
+            <Button Content="Hämta data"
+                    Command="{Binding LoadDataCommand}"
+                    Padding="20,10"
+                    VerticalAlignment="Center"
+                    Background="#285943"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    BorderBrush="#285943"/>
+
+            <TextBlock Text="{Binding StatusMessage}"
+                       VerticalAlignment="Center"
+                       Foreground="#333333"
+                       Margin="10,0,0,0"
+                       TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <!-- Main content -->
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="20">
+
+            <!-- Suppliers -->
+            <Border Grid.Column="0"
+                    Background="White"
+                    CornerRadius="8"
+                    Padding="15">
+
+                <Grid RowDefinitions="Auto,*"
+                      RowSpacing="15">
+
+                    <StackPanel Grid.Row="0"
+                                Spacing="10">
+
+                        <TextBlock Text="Lägg till leverantör"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   Foreground="#333333"/>
+
+                        <TextBox Text="{Binding SupplierName}"
+                                 PlaceholderText="Leverantörens namn"/>
+
+                        <TextBox Text="{Binding SupplierAddress}"
+                                 PlaceholderText="Adress"/>
+
+                        <TextBox Text="{Binding SupplierContactPerson}"
+                                 PlaceholderText="Kontaktperson"/>
+
+                        <TextBox Text="{Binding SupplierPhone}"
+                                 PlaceholderText="Telefonnummer"/>
+
+                        <TextBox Text="{Binding SupplierEmail}"
+                                 PlaceholderText="E-postadress"/>
+
+                        <Button Content="Lägg till leverantör"
+                                Command="{Binding AddSupplierCommand}"
+                                HorizontalAlignment="Stretch"
+                                Padding="12"
+                                Background="#285943"
+                                Foreground="White"
+                                FontWeight="Bold"
+                                BorderBrush="#285943"/>
+
+                        <TextBlock Text="Registrerade leverantörer"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="#333333"
+                                   Margin="0,10,0,0"/>
+
+                    </StackPanel>
+
+                    <Grid Grid.Row="1"
+                          RowDefinitions="*,Auto"
+                          RowSpacing="10">
+
+                        <ListBox Grid.Row="0"
+                                 ItemsSource="{Binding Suppliers}"
+                                 SelectedItem="{Binding SelectedSupplier}"
+                                 Background="White"
+                                 Foreground="#333333">
+
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Spacing="4"
+                                                Margin="5">
+
+                                        <TextBlock Text="{Binding Name}"
+                                                   FontWeight="Bold"
+                                                   Foreground="#333333"/>
+
+                                        <TextBlock Text="{Binding Address}"
+                                                   Foreground="#666666"/>
+
+                                        <TextBlock Text="{Binding ContactPerson}"
+                                                   Foreground="#666666"/>
+
+                                        <TextBlock Text="{Binding Phone}"
+                                                   Foreground="#666666"/>
+
+                                        <TextBlock Text="{Binding Email}"
+                                                   Foreground="#666666"/>
+
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+
+                        <Button Grid.Row="1"
+                                Content="Ta bort markerad leverantör"
+                                Command="{Binding DeleteSupplierCommand}"
+                                Padding="12"
+                                Background="#A33A3A"
+                                Foreground="White"
+                                BorderBrush="#A33A3A"/>
+
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Ingredients -->
+            <Border Grid.Column="1"
+                    Background="White"
+                    CornerRadius="8"
+                    Padding="15">
+
+                <Grid RowDefinitions="Auto,*"
+                      RowSpacing="15">
+
+                    <StackPanel Grid.Row="0"
+                                Spacing="10">
+
+                        <TextBlock Text="Lägg till råvara"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   Foreground="#333333"/>
+
+                        <TextBox Text="{Binding IngredientName}"
+                                 PlaceholderText="Råvarans namn"/>
+
+                        <ComboBox ItemsSource="{Binding Suppliers}"
+                                  SelectedItem="{Binding SelectedIngredientSupplier}"
+                                  PlaceholderText="Välj leverantör">
+
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Name}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+
+                        </ComboBox>
+
+                        <TextBox Text="{Binding IngredientArticleNumber}"
+                                 PlaceholderText="Artikelnummer"/>
+
+                        <TextBox Text="{Binding IngredientPrice}"
+                                 PlaceholderText="Pris per kg"/>
+
+                        <Button Content="Lägg till råvara"
+                                Command="{Binding AddIngredientCommand}"
+                                HorizontalAlignment="Stretch"
+                                Padding="12"
+                                Background="#285943"
+                                Foreground="White"
+                                FontWeight="Bold"
+                                BorderBrush="#285943"/>
+
+                        <TextBlock Text="Registrerade råvaror"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="#333333"
+                                   Margin="0,10,0,0"/>
+
+                    </StackPanel>
+
+                    <Grid Grid.Row="1"
+                          RowDefinitions="*,Auto"
+                          RowSpacing="10">
+
+                        <ListBox Grid.Row="0"
+                                 ItemsSource="{Binding Ingredients}"
+                                 SelectedItem="{Binding SelectedIngredient}"
+                                 Background="White"
+                                 Foreground="#333333">
+
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Spacing="4"
+                                                Margin="5">
+
+                                        <TextBlock Text="{Binding Name}"
+                                                   FontWeight="Bold"
+                                                   Foreground="#333333"/>
+
+                                        <TextBlock Text="{Binding SupplierName}"
+                                                   Foreground="#666666"/>
+
+                                        <TextBlock Text="{Binding ArticleNumber}"
+                                                   Foreground="#666666"/>
+
+                                        <TextBlock Text="{Binding PricePerKg}"
+                                                   Foreground="#666666"/>
+
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+
+                        <!-- Update ingredient -->
+                        <Border Grid.Row="1"
+                                Background="#F5F5F5"
+                                CornerRadius="6"
+                                Padding="10">
+
+                            <StackPanel Spacing="10">
+
+                                <TextBlock Text="Hantera markerad råvara"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Foreground="#333333"/>
+
+                                <TextBox Text="{Binding NewIngredientPrice}"
+                                         PlaceholderText="Nytt pris per kg"/>
+
+                                <Button Content="Uppdatera pris"
+                                        Command="{Binding UpdateIngredientPriceCommand}"
+                                        Padding="10"
+                                        Background="#285943"
+                                        Foreground="White"
+                                        BorderBrush="#285943"/>
+
+                                <ComboBox ItemsSource="{Binding Suppliers}"
+                                          SelectedItem="{Binding SelectedNewSupplier}"
+                                          PlaceholderText="Välj ny leverantör">
+
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Name}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+
+                                </ComboBox>
+
+                                <Button Content="Byt leverantör"
+                                        Command="{Binding UpdateIngredientSupplierCommand}"
+                                        Padding="10"
+                                        Background="#285943"
+                                        Foreground="White"
+                                        BorderBrush="#285943"/>
+
+                            </StackPanel>
+                        </Border>
+
+                    </Grid>
+                </Grid>
+            </Border>
+
+        </Grid>
+    </Grid>
+
+</Window>

@@ -1,0 +1,6 @@
+# Databasuppgifter
+appsettings.json
+
+# Byggfiler
+bin/
+obj/
